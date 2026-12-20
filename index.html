@@ -203,7 +203,7 @@ img, svg, video{max-width:100%;height:auto;display:block}
 
 .hero-h1{
   font-family:'Syne',sans-serif;
-  font-size:clamp(2.2rem,5.6vw,4.2rem);
+font-size:clamp(1.7rem,4.6vw,3.4rem);
   font-weight:800;
   line-height:1.04;
   letter-spacing:-.03em;
@@ -304,7 +304,7 @@ img, svg, video{max-width:100%;height:auto;display:block}
   100%{transform:scaleY(0);transform-origin:bottom}
 }
 
-/* ---------- SECTION SHELL ---------- */
+/* ---------- SECTION SHELL (STABLE — NO SCROLL REVEAL) ---------- */
 .section{
   position:relative;
   margin-top:110px;
@@ -315,12 +315,11 @@ img, svg, video{max-width:100%;height:auto;display:block}
   backdrop-filter:blur(18px);
   box-shadow:0 40px 90px -40px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.05);
   overflow:hidden;
-  opacity:0;transform:translateY(60px);
-  transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);
+  opacity:1;
+  transform:none;
   width:100%;
   max-width:100%;
 }
-.section.reveal{opacity:1;transform:translateY(0)}
 
 .section::before{
   content:'';position:absolute;top:0;left:10%;right:10%;height:2px;
@@ -844,7 +843,6 @@ img, svg, video{max-width:100%;height:auto;display:block}
 
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .section{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -1144,17 +1142,7 @@ img, svg, video{max-width:100%;height:auto;display:block}
     el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
   });
 
-  /* ---------- SCROLL REVEAL ---------- */
-  const sections = document.querySelectorAll('.section');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if(entry.isIntersecting){
-        entry.target.classList.add('reveal');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  sections.forEach(s => io.observe(s));
+  /* ---------- SCROLL REVEAL REMOVED — SECTIONS ARE STABLE ---------- */
 
   /* ---------- GALLERY MODAL ---------- */
   const modal      = document.getElementById('galleryModal');
@@ -1168,27 +1156,11 @@ img, svg, video{max-width:100%;height:auto;display:block}
   const dotsWrap   = document.getElementById('dots');
 
   const slides = [
-   const slides = [
-    {
-      title: 'E-commerce Sales · Google Ads',
-      src: 'file/image 1.jpeg'
-    },
-    {
-      title: 'Healthcare Lead Generation · Meta Ads',
-      src: 'file/image 2.jpeg'
-    },
-    {
-      title: 'Education Lead Generation · Meta Ads',
-      src: 'file/image 3.jpeg'
-    },
-    {
-      title: 'No 1 Position on Google', 
-      src: 'file/image 4.png'
-    },
-    {
-      title: 'AI Overview',
-      src: 'file/image 5.png'
-    }
+    { title: 'E-commerce Sales · Google Ads', src: 'file/image 1.jpeg' },
+    { title: 'Healthcare Lead Generation · Meta Ads', src: 'file/image 2.jpeg' },
+    { title: 'Education Lead Generation · Meta Ads', src: 'file/image 3.jpeg' },
+    { title: 'No 1 Position on Google', src: 'file/image 4.png' },
+    { title: 'AI Overview', src: 'file/image 5.png' }
   ];
 
   let current = 0;
