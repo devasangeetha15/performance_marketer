@@ -172,7 +172,6 @@ body{
   to{opacity:1;transform:translateY(0)}
 }
 
-/* Name as H3 */
 .hero-name-h3{
   font-family:'Syne',sans-serif;
   font-size:clamp(1.3rem,2.8vw,1.75rem);
@@ -182,7 +181,6 @@ body{
   margin-bottom:10px;
 }
 
-/* Main H1 */
 .hero-h1{
   font-family:'Syne',sans-serif;
   font-size:clamp(2.2rem,5.6vw,4.2rem);
@@ -198,7 +196,6 @@ body{
 }
 @keyframes shine{to{background-position:200% center}}
 
-/* H2 Sub-heading */
 .hero-h2{
   font-family:'Syne',sans-serif;
   font-size:clamp(1.05rem,2.3vw,1.4rem);
@@ -210,7 +207,6 @@ body{
   border-left:3px solid var(--cyan);
 }
 
-/* Paragraphs under H2 */
 .hero-p{
   font-size:1rem;
   color:#e2e8f0;
@@ -261,7 +257,6 @@ body{
   box-shadow:0 14px 34px -8px rgba(34,211,238,.55);
 }
 
-/* scroll cue */
 .scroll-cue{
   position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;gap:8px;
@@ -638,7 +633,7 @@ body{
   font-weight:600;
 }
 
-/* ---------- GALLERY MODAL ---------- */
+/* ---------- GALLERY MODAL (FIXED FIT) ---------- */
 .modal{
   position:fixed;inset:0;z-index:10000;
   display:flex;align-items:center;justify-content:center;
@@ -664,19 +659,29 @@ body{
   box-shadow:0 0 80px rgba(37,99,235,.7),0 40px 100px -30px #000;
   background:#05070d;
   position:relative;
+  display:flex;align-items:center;justify-content:center;
+  min-height:260px;
+  max-height:78vh;
+  padding:12px;
 }
+/* FIXED: contain keeps full image visible, no crop/stretch */
 .modal-frame img{
-  width:100%;display:block;
-  aspect-ratio:16/10;
-  object-fit:cover;
+  width:100%;
+  height:auto;
+  max-height:72vh;
+  object-fit:contain;
+  display:block;
+  border-radius:16px;
+  background:#05070d;
   transition:opacity .35s;
 }
 .modal-caption{
   position:absolute;left:0;right:0;bottom:0;
-  padding:40px 24px 18px;
-  background:linear-gradient(180deg,transparent,rgba(5,7,13,.92));
+  padding:36px 24px 16px;
+  background:linear-gradient(180deg,transparent,rgba(5,7,13,.94));
   font-size:.9rem;font-weight:500;color:#e0f2fe;
   display:flex;justify-content:space-between;align-items:center;
+  gap:12px;
 }
 .modal-caption .idx{
   font-family:'Syne',sans-serif;
@@ -684,6 +689,7 @@ body{
   padding:5px 12px;border-radius:100px;
   background:rgba(34,211,238,.12);
   border:1px solid rgba(34,211,238,.35);
+  white-space:nowrap;
 }
 
 .modal-close{
@@ -764,6 +770,8 @@ body{
   .nav-btn{width:48px;height:48px}
   .btn{padding:13px 24px;font-size:.9rem}
   .gallery-btn{padding:15px 30px;font-size:.92rem}
+  .modal-frame{padding:8px;border-radius:18px}
+  .modal-caption{font-size:.78rem;padding:28px 14px 12px}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -805,24 +813,15 @@ body{
 
       <!-- Hero Copy -->
       <div class="hero-copy">
-
-        <!-- Name as H3 -->
         <h3 class="hero-name-h3">Deva Sangeetha</h3>
-
-        <!-- H1 -->
         <h1 class="hero-h1">Performance Marketing Specialist</h1>
-
-        <!-- H2 -->
         <h2 class="hero-h2">Building High-Performing Campaigns That Drive Leads, Sales &amp; ROI</h2>
-
-        <!-- Paragraphs p1 and p2 directly under H2 -->
         <p class="hero-p">
           I’m a Performance Marketing Specialist passionate about turning digital advertising into measurable business growth. With expertise in Google Ads, Meta Ads, lead generation, audience targeting, and campaign optimization, I focus on creating data-driven campaigns that attract potential customers, increase conversions, and maximize advertising returns.
         </p>
         <p class="hero-p">
           My journey in performance marketing is driven by the challenge of turning audience insights into successful advertising strategies. I enjoy analysing campaign data, understanding customer behaviour, experimenting with ad creatives, and identifying opportunities to improve results. The ability to connect the right message with the right audience and translate advertising investments into measurable business outcomes motivates me to continuously grow in this field.
         </p>
-
         <div class="cta-row">
           <a href="#achievements" class="btn btn-primary">
             <i class="fas fa-rocket"></i><span>View Achievements</span>
@@ -1047,10 +1046,10 @@ body{
       <i class="fas fa-xmark"></i>
     </button>
     <div class="modal-frame">
-      <img id="galleryImg" src="" alt="Achievement showcase">
+      <img id="galleryImg" src="file/image 1.jpeg" alt="Achievement showcase">
       <div class="modal-caption">
         <span id="galleryTitle">Achievement</span>
-        <span class="idx" id="galleryIdx">1 / 4</span>
+        <span class="idx" id="galleryIdx">1 / 5</span>
       </div>
     </div>
     <div class="modal-nav">
@@ -1104,14 +1103,14 @@ body{
   }, { threshold: 0.12 });
   sections.forEach(s => io.observe(s));
 
-  /* ---------- RESUME DOWNLOAD ---------- */
+  /* ---------- RESUME DOWNLOAD (real link, no alert) ---------- */
   const resumeBtn = document.getElementById('resumeBtn');
   resumeBtn.addEventListener('click', (e) => {
-    e.preventDefault();
-    alert('Resume PDF will be attached. Please link your PDF file to this button.');
+    // Real file is linked via href="file/Deva Resume.pdf"
+    // Let the browser handle it naturally
   });
 
-  /* ---------- GALLERY MODAL ---------- */
+  /* ---------- GALLERY MODAL (FIXED 5 IMAGES + FITS PERFECTLY) ---------- */
   const modal      = document.getElementById('galleryModal');
   const openBtn    = document.getElementById('openGallery');
   const closeBtn   = document.getElementById('closeModal');
@@ -1124,20 +1123,24 @@ body{
 
   const slides = [
     {
-      title: 'Education Lead Generation · Meta Ads',
-      src: 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1b3e"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient></defs><rect width="1280" height="800" fill="url(#g1)"/><circle cx="1100" cy="140" r="220" fill="#2563eb" opacity="0.25"/><circle cx="180" cy="700" r="260" fill="#22d3ee" opacity="0.18"/><text x="640" y="360" font-family="Syne,Arial" font-size="64" font-weight="800" fill="#ffffff" text-anchor="middle">415 Leads</text><text x="640" y="430" font-family="Arial" font-size="32" fill="#22d3ee" text-anchor="middle">₹156 CPL · Meta Ads</text><text x="640" y="520" font-family="Arial" font-size="26" fill="#93c5fd" text-anchor="middle">Education Lead Generation Campaign</text></svg>`)
+      title: 'E-commerce Sales · Google Ads',
+      src: 'file/image 1.jpeg'
     },
     {
       title: 'Healthcare Lead Generation · Meta Ads',
-      src: 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0f1c"/><stop offset="1" stop-color="#12224d"/></linearGradient></defs><rect width="1280" height="800" fill="url(#g2)"/><circle cx="150" cy="150" r="240" fill="#22d3ee" opacity="0.2"/><circle cx="1120" cy="680" r="280" fill="#2563eb" opacity="0.22"/><text x="640" y="360" font-family="Syne,Arial" font-size="64" font-weight="800" fill="#ffffff" text-anchor="middle">663 Leads</text><text x="640" y="430" font-family="Arial" font-size="32" fill="#22d3ee" text-anchor="middle">₹66 CPL · Meta Ads</text><text x="640" y="520" font-family="Arial" font-size="26" fill="#93c5fd" text-anchor="middle">Healthcare Lead Generation Campaign</text></svg>`)
+      src: 'file/image 2.jpeg'
     },
     {
-      title: 'Construction Lead Generation · Google Ads',
-      src: 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1b3e"/><stop offset="1" stop-color="#0a0f1c"/></linearGradient></defs><rect width="1280" height="800" fill="url(#g3)"/><circle cx="1000" cy="200" r="260" fill="#7c3aed" opacity="0.18"/><circle cx="260" cy="620" r="220" fill="#22d3ee" opacity="0.2"/><text x="640" y="360" font-family="Syne,Arial" font-size="58" font-weight="800" fill="#ffffff" text-anchor="middle">Qualified Leads</text><text x="640" y="430" font-family="Arial" font-size="32" fill="#22d3ee" text-anchor="middle">Search &amp; Performance Max</text><text x="640" y="520" font-family="Arial" font-size="26" fill="#93c5fd" text-anchor="middle">Construction Lead Generation · Google Ads</text></svg>`)
+      title: 'Education Lead Generation · Meta Ads',
+      src: 'file/image 3.jpeg'
     },
     {
-      title: 'E-commerce Sales · Google & Meta Ads',
-      src: 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12224d"/><stop offset="1" stop-color="#0a0f1c"/></linearGradient></defs><rect width="1280" height="800" fill="url(#g4)"/><circle cx="200" cy="200" r="230" fill="#2563eb" opacity="0.25"/><circle cx="1080" cy="640" r="250" fill="#22d3ee" opacity="0.2"/><text x="640" y="360" font-family="Syne,Arial" font-size="60" font-weight="800" fill="#ffffff" text-anchor="middle">Online Sales</text><text x="640" y="430" font-family="Arial" font-size="32" fill="#22d3ee" text-anchor="middle">Remarketing &amp; Conversion</text><text x="640" y="520" font-family="Arial" font-size="26" fill="#93c5fd" text-anchor="middle">E-commerce Sales · Google Ads &amp; Meta Ads</text></svg>`)
+      title: 'No 1 Position on Google', 
+      src: 'file/image 4.png'
+    },
+    {
+      title: 'AI Overview',
+      src: 'file/image 5.png'
     }
   ];
 
