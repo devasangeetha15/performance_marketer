@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Performance Marketing Specialist</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-0:#05070d;
+  --bg-1:#0a0f1c;
+  --navy:#0d1b3e;
+  --navy-2:#12224d;
+  --blue:#2563eb;
+  --blue-light:#60a5fa;
+  --cyan:#22d3ee;
+  --white:#ffffff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{
+  scroll-behavior:smooth;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+
+body{
+  background:var(--bg-0);
+  color:var(--white);
+  font-family:'Outfit',system-ui,sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+  cursor:none;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- ANIMATED BACKGROUND ---------- */
+.bg-canvas{
+  position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:
+    radial-gradient(1200px 800px at 80% -10%, rgba(37,99,235,.25), transparent 60%),
+    radial-gradient(900px 700px at -10% 110%, rgba(34,211,238,.15), transparent 60%),
+    linear-gradient(160deg,#05070d 0%,#0a0f1c 45%,#0d1b3e 100%);
+}
+.orb{
+  position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;
+  animation:float 14s ease-in-out infinite;
+}
+.orb.o1{width:420px;height:420px;background:radial-gradient(circle,#2563eb,transparent 70%);top:-120px;left:-100px}
+.orb.o2{width:360px;height:360px;background:radial-gradient(circle,#22d3ee,transparent 70%);bottom:-80px;right:-80px;animation-delay:-5s}
+.orb.o3{width:280px;height:280px;background:radial-gradient(circle,#7c3aed,transparent 70%);top:40%;left:55%;animation-delay:-9s;opacity:.35}
+@keyframes float{
+  0%,100%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(40px,-50px) scale(1.15)}
+}
+
+.grid-overlay{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(96,165,250,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(96,165,250,.05) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(circle at 50% 40%,#000 20%,transparent 75%);
+  -webkit-mask-image:radial-gradient(circle at 50% 40%,#000 20%,transparent 75%);
+}
+
+/* ---------- CUSTOM CURSOR ---------- */
+.cursor-dot{
+  position:fixed;top:0;left:0;width:8px;height:8px;border-radius:50%;
+  background:var(--cyan);z-index:9999;pointer-events:none;
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 12px var(--cyan),0 0 30px var(--blue);
+  transition:width .2s,height .2s,background .2s;
+}
+.cursor-ring{
+  position:fixed;top:0;left:0;width:42px;height:42px;border-radius:50%;
+  border:1.5px solid rgba(96,165,250,.7);z-index:9998;pointer-events:none;
+  transform:translate(-50%,-50%);
+  transition:width .25s,height .25s,border-color .25s,transform .12s ease-out;
+}
+.cursor-ring.hover{
+  width:64px;height:64px;border-color:var(--cyan);
+  background:rgba(34,211,238,.08);
+}
+
+/* ---------- LAYOUT ---------- */
+.wrap{
+  position:relative;z-index:5;
+  max-width:1240px;margin:0 auto;
+  padding:0 24px 100px;
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height:100svh;
+  display:flex;align-items:center;
+  padding:60px 0 40px;
+  position:relative;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1fr 1.15fr;
+  gap:60px;align-items:center;width:100%;
+}
+
+/* ---- PROFILE IMAGE FRAME ---- */
+.photo-stage{
+  position:relative;
+  display:flex;justify-content:center;align-items:center;
+  animation:stageIn 1s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes stageIn{
+  from{opacity:0;transform:translateY(40px) scale(.92)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.photo-stage::before{
+  content:'';position:absolute;
+  width:105%;height:105%;border-radius:34px;
+  background:conic-gradient(from 0deg,
+    #2563eb,#22d3ee,#7c3aed,#2563eb);
+  filter:blur(28px);opacity:.55;
+  animation:spinGlow 6s linear infinite;
+}
+@keyframes spinGlow{to{transform:rotate(360deg)}}
+
+.photo-frame{
+  position:relative;
+  width:250px;height:375px;
+  padding:5px;border-radius:30px;
+  background:linear-gradient(135deg,#2563eb,#22d3ee,#7c3aed,#2563eb);
+  background-size:300% 300%;
+  animation:borderFlow 5s ease infinite;
+  box-shadow:0 0 45px rgba(37,99,235,.55),0 30px 60px -20px rgba(0,0,0,.9);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;
+  z-index:2;
+}
+.photo-frame:hover{
+  transform:translateY(-8px) rotate(-1.5deg) scale(1.02);
+  box-shadow:0 0 70px rgba(34,211,238,.75),0 40px 80px -20px #000;
+}
+@keyframes borderFlow{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.photo-inner{
+  width:100%;height:100%;border-radius:26px;
+  overflow:hidden;background:#0a0f1c;
+  position:relative;
+}
+.photo-inner img{
+  width:100%;height:100%;
+  object-fit:contain;
+  display:block;
+}
+.photo-inner::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 55%,rgba(5,7,13,.65));
+  pointer-events:none;
+}
+
+/* ---- HERO TEXT ---- */
+.hero-copy{
+  animation:copyIn 1s .15s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes copyIn{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Name as H3 */
+.hero-name-h3{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(1.3rem,2.8vw,1.75rem);
+  font-weight:700;
+  letter-spacing:.4px;
+  color:#93c5fd;
+  margin-bottom:10px;
+}
+
+/* Main H1 */
+.hero-h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2.2rem,5.6vw,4.2rem);
+  font-weight:800;
+  line-height:1.04;
+  letter-spacing:-.03em;
+  margin-bottom:12px;
+  background:linear-gradient(110deg,#ffffff 20%,#93c5fd 50%,#22d3ee 80%);
+  background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+  animation:shine 5s linear infinite;
+}
+@keyframes shine{to{background-position:200% center}}
+
+/* H2 Sub-heading */
+.hero-h2{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(1.05rem,2.3vw,1.4rem);
+  font-weight:600;
+  line-height:1.35;
+  color:#dbeafe;
+  margin-bottom:20px;
+  padding-left:16px;
+  border-left:3px solid var(--cyan);
+}
+
+/* Paragraphs under H2 */
+.hero-p{
+  font-size:1rem;
+  color:#e2e8f0;
+  font-weight:300;
+  max-width:620px;
+  margin-bottom:16px;
+}
+.hero-p:last-of-type{margin-bottom:28px}
+
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:8px}
+
+.btn{
+  position:relative;
+  display:inline-flex;align-items:center;gap:10px;
+  padding:15px 30px;border-radius:100px;
+  font-size:.95rem;font-weight:600;
+  text-decoration:none;border:none;
+  overflow:hidden;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;
+  cursor:none;
+}
+.btn i{font-size:1rem;position:relative;z-index:2}
+.btn span{position:relative;z-index:2}
+
+.btn-primary{
+  background:linear-gradient(120deg,#2563eb,#22d3ee);
+  color:#fff;
+  box-shadow:0 10px 30px -6px rgba(37,99,235,.7);
+}
+.btn-primary::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(120deg,#22d3ee,#7c3aed);
+  opacity:0;transition:opacity .35s;
+}
+.btn-primary:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 18px 40px -6px rgba(34,211,238,.8)}
+.btn-primary:hover::before{opacity:1}
+
+.btn-ghost{
+  background:rgba(37,99,235,.08);
+  color:#fff;
+  border:1.5px solid rgba(96,165,250,.5);
+  backdrop-filter:blur(8px);
+}
+.btn-ghost:hover{
+  transform:translateY(-4px) scale(1.03);
+  border-color:var(--cyan);
+  background:rgba(34,211,238,.14);
+  box-shadow:0 14px 34px -8px rgba(34,211,238,.55);
+}
+
+/* scroll cue */
+.scroll-cue{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-size:.68rem;letter-spacing:3px;color:#93c5fd;text-transform:uppercase;
+  opacity:.8;
+}
+.scroll-cue .line{
+  width:1.5px;height:44px;
+  background:linear-gradient(180deg,var(--cyan),transparent);
+  animation:drop 1.8s ease-in-out infinite;
+}
+@keyframes drop{
+  0%{transform:scaleY(0);transform-origin:top}
+  50%{transform:scaleY(1);transform-origin:top}
+  51%{transform:scaleY(1);transform-origin:bottom}
+  100%{transform:scaleY(0);transform-origin:bottom}
+}
+
+/* ---------- SECTION SHELL ---------- */
+.section{
+  position:relative;
+  margin-top:110px;
+  padding:56px clamp(22px,4vw,56px);
+  border-radius:34px;
+  background:linear-gradient(155deg,rgba(10,15,28,.92),rgba(13,27,62,.55));
+  border:1px solid rgba(96,165,250,.18);
+  backdrop-filter:blur(18px);
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.05);
+  overflow:hidden;
+  opacity:0;transform:translateY(60px);
+  transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);
+}
+.section.reveal{opacity:1;transform:translateY(0)}
+
+.section::before{
+  content:'';position:absolute;top:0;left:10%;right:10%;height:2px;
+  background:linear-gradient(90deg,transparent,#2563eb,#22d3ee,#7c3aed,transparent);
+  opacity:.85;
+}
+.section::after{
+  content:'';position:absolute;
+  width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(37,99,235,.22),transparent 70%);
+  top:-110px;right:-80px;pointer-events:none;
+}
+
+.section-head{
+  display:flex;align-items:center;gap:16px;
+  margin-bottom:30px;
+}
+.section-head h2{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(1.6rem,3.4vw,2.4rem);
+  font-weight:800;letter-spacing:-.02em;
+  background:linear-gradient(100deg,#fff 30%,#93c5fd 70%,#22d3ee);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  line-height:1.15;
+}
+.section-sub{
+  font-size:1rem;color:#dbeafe;font-weight:300;
+  max-width:720px;margin-bottom:34px;
+}
+
+/* ---------- SKILLS ---------- */
+.skill-block{margin-bottom:34px}
+.skill-block:last-child{margin-bottom:0}
+.skill-block h3{
+  font-family:'Syne',sans-serif;
+  font-size:1.08rem;font-weight:700;
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:16px;color:#e0f2fe;
+}
+.skill-block h3 i{
+  color:var(--cyan);font-size:.95rem;
+  width:32px;height:32px;border-radius:10px;
+  display:grid;place-items:center;
+  background:rgba(34,211,238,.1);
+  border:1px solid rgba(34,211,238,.3);
+}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{
+  font-size:.85rem;font-weight:500;
+  padding:9px 17px;border-radius:100px;
+  background:linear-gradient(140deg,rgba(37,99,235,.14),rgba(34,211,238,.07));
+  border:1px solid rgba(96,165,250,.3);
+  color:#eff6ff;
+  transition:.3s cubic-bezier(.2,.8,.2,1);
+  position:relative;overflow:hidden;
+}
+.pill::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(120deg,#2563eb,#22d3ee);
+  opacity:0;transition:opacity .3s;z-index:-1;
+}
+.pill:hover{
+  transform:translateY(-3px) scale(1.04);
+  border-color:var(--cyan);
+  box-shadow:0 10px 24px -8px rgba(34,211,238,.65);
+  color:#fff;
+}
+.pill:hover::before{opacity:.35}
+
+/* ---------- EXPERIENCE TIMELINE ---------- */
+.timeline{position:relative;padding-left:34px}
+.timeline::before{
+  content:'';position:absolute;left:8px;top:6px;bottom:6px;
+  width:2px;
+  background:linear-gradient(180deg,#2563eb,#22d3ee,transparent);
+}
+.tl-item{
+  position:relative;margin-bottom:38px;
+  padding:24px 26px;border-radius:22px;
+  background:linear-gradient(150deg,rgba(18,34,77,.55),rgba(10,15,28,.35));
+  border:1px solid rgba(96,165,250,.18);
+  transition:.4s cubic-bezier(.2,.8,.2,1);
+}
+.tl-item:last-child{margin-bottom:0}
+.tl-item::before{
+  content:'';position:absolute;left:-34px;top:30px;
+  width:16px;height:16px;border-radius:50%;
+  background:var(--bg-0);
+  border:2px solid var(--cyan);
+  box-shadow:0 0 0 4px rgba(34,211,238,.15),0 0 16px var(--cyan);
+  transition:.3s;
+}
+.tl-item:hover{
+  transform:translateX(8px);
+  border-color:rgba(34,211,238,.55);
+  box-shadow:0 20px 50px -24px rgba(34,211,238,.6);
+}
+.tl-item:hover::before{
+  background:var(--cyan);
+  box-shadow:0 0 0 6px rgba(34,211,238,.25),0 0 26px var(--cyan);
+}
+.tl-top{
+  display:flex;flex-wrap:wrap;
+  align-items:center;justify-content:space-between;
+  gap:10px;margin-bottom:6px;
+}
+.tl-item h3{
+  font-family:'Syne',sans-serif;
+  font-size:1.15rem;font-weight:700;color:#fff;
+}
+.tl-date{
+  font-size:.75rem;font-weight:600;letter-spacing:1px;
+  color:var(--cyan);
+  padding:5px 13px;border-radius:100px;
+  background:rgba(34,211,238,.09);
+  border:1px solid rgba(34,211,238,.3);
+  white-space:nowrap;
+}
+.tl-role{
+  font-size:.9rem;font-weight:500;color:#93c5fd;
+  margin-bottom:14px;
+}
+.tl-item ul{list-style:none}
+.tl-item ul li{
+  position:relative;padding-left:24px;
+  margin-bottom:9px;font-size:.94rem;
+  color:#e2e8f0;font-weight:300;
+}
+.tl-item ul li::before{
+  content:'▸';position:absolute;left:0;
+  color:var(--cyan);font-weight:700;
+}
+
+/* ---------- ACHIEVEMENTS ---------- */
+.ach-list{list-style:none;margin-bottom:32px}
+.ach-list li{
+  position:relative;
+  padding:16px 20px 16px 52px;
+  margin-bottom:12px;
+  border-radius:16px;
+  background:rgba(13,27,62,.45);
+  border:1px solid rgba(96,165,250,.14);
+  font-size:.95rem;font-weight:300;color:#eff6ff;
+  transition:.35s cubic-bezier(.2,.8,.2,1);
+}
+.ach-list li::before{
+  content:'\f00c';
+  font-family:'Font Awesome 6 Free';font-weight:900;
+  position:absolute;left:18px;top:50%;transform:translateY(-50%);
+  color:var(--cyan);font-size:.9rem;
+  width:26px;height:26px;border-radius:50%;
+  display:grid;place-items:center;
+  background:rgba(34,211,238,.12);
+  border:1px solid rgba(34,211,238,.35);
+}
+.ach-list li:hover{
+  transform:translateX(8px);
+  border-color:rgba(34,211,238,.5);
+  background:rgba(18,34,77,.65);
+  box-shadow:0 14px 34px -18px rgba(34,211,238,.6);
+}
+
+.gallery-cta{
+  display:flex;justify-content:center;
+}
+.gallery-btn{
+  position:relative;
+  display:inline-flex;align-items:center;gap:12px;
+  padding:17px 40px;border-radius:100px;
+  font-size:1rem;font-weight:700;letter-spacing:.3px;
+  background:linear-gradient(120deg,#2563eb,#22d3ee,#7c3aed);
+  background-size:200% auto;
+  color:#fff;border:none;
+  box-shadow:0 14px 40px -10px rgba(37,99,235,.8);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background-position .6s;
+  overflow:hidden;
+  cursor:none;
+}
+.gallery-btn:hover{
+  transform:translateY(-5px) scale(1.04);
+  background-position:right center;
+  box-shadow:0 22px 55px -10px rgba(34,211,238,.85);
+}
+.gallery-btn i{font-size:1.15rem;animation:wiggle 2.4s ease-in-out infinite}
+@keyframes wiggle{
+  0%,100%{transform:rotate(0)}
+  25%{transform:rotate(-12deg)}
+  75%{transform:rotate(12deg)}
+}
+
+/* ---------- TOOLS ---------- */
+.tools-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
+  gap:16px;
+}
+.tool{
+  position:relative;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:10px;padding:22px 10px;
+  border-radius:20px;
+  background:linear-gradient(160deg,rgba(18,34,77,.55),rgba(10,15,28,.4));
+  border:1px solid rgba(96,165,250,.16);
+  text-align:center;
+  transition:.4s cubic-bezier(.2,.8,.2,1);
+  overflow:hidden;
+}
+.tool::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 0%,rgba(34,211,238,.22),transparent 70%);
+  opacity:0;transition:opacity .4s;
+}
+.tool:hover{
+  transform:translateY(-9px);
+  border-color:rgba(34,211,238,.6);
+  box-shadow:0 22px 45px -20px rgba(34,211,238,.7);
+}
+.tool:hover::after{opacity:1}
+.tool i{
+  font-size:1.9rem;
+  background:linear-gradient(135deg,#60a5fa,#22d3ee);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  transition:transform .4s cubic-bezier(.2,.8,.2,1);
+  position:relative;z-index:2;
+}
+.tool:hover i{transform:scale(1.22) rotate(-8deg)}
+.tool span{
+  font-size:.74rem;font-weight:500;color:#dbeafe;
+  line-height:1.3;position:relative;z-index:2;
+}
+
+/* ---------- INDUSTRY ---------- */
+.industry-pills{display:flex;flex-wrap:wrap;gap:11px}
+.ind-pill{
+  font-size:.86rem;font-weight:500;
+  padding:10px 19px;border-radius:100px;
+  background:rgba(13,27,62,.6);
+  border:1px solid rgba(96,165,250,.25);
+  color:#e0f2fe;
+  transition:.35s cubic-bezier(.2,.8,.2,1);
+}
+.ind-pill:hover{
+  transform:translateY(-4px);
+  background:linear-gradient(120deg,rgba(37,99,235,.4),rgba(34,211,238,.25));
+  border-color:var(--cyan);
+  box-shadow:0 12px 28px -10px rgba(34,211,238,.6);
+}
+
+/* ---------- EDUCATION ---------- */
+.edu-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;
+}
+.edu-card{
+  padding:26px;border-radius:22px;
+  background:linear-gradient(150deg,rgba(18,34,77,.55),rgba(10,15,28,.35));
+  border:1px solid rgba(96,165,250,.18);
+  transition:.4s cubic-bezier(.2,.8,.2,1);
+  position:relative;overflow:hidden;
+}
+.edu-card::before{
+  content:'';position:absolute;top:0;left:0;width:4px;height:100%;
+  background:linear-gradient(180deg,#2563eb,#22d3ee);
+}
+.edu-card:hover{
+  transform:translateY(-7px);
+  border-color:rgba(34,211,238,.5);
+  box-shadow:0 22px 48px -22px rgba(34,211,238,.6);
+}
+.edu-card h3{
+  font-family:'Syne',sans-serif;
+  font-size:1.1rem;font-weight:700;margin-bottom:8px;
+  color:#fff;
+}
+.edu-card .school{font-size:.92rem;color:#93c5fd;margin-bottom:10px}
+.edu-card .meta-line{
+  display:inline-block;
+  font-size:.78rem;font-weight:600;
+  padding:5px 12px;border-radius:100px;
+  background:rgba(34,211,238,.1);
+  border:1px solid rgba(34,211,238,.3);
+  color:var(--cyan);
+}
+
+/* ---------- CONTACT ---------- */
+.contact-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:16px;margin-top:8px;
+}
+.contact-card{
+  display:flex;align-items:center;gap:16px;
+  padding:22px;border-radius:20px;
+  background:linear-gradient(150deg,rgba(18,34,77,.55),rgba(10,15,28,.35));
+  border:1px solid rgba(96,165,250,.18);
+  text-decoration:none;color:#fff;
+  transition:.4s cubic-bezier(.2,.8,.2,1);
+  position:relative;overflow:hidden;
+}
+.contact-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(120deg,rgba(37,99,235,.25),rgba(34,211,238,.15));
+  opacity:0;transition:opacity .4s;
+}
+.contact-card:hover{
+  transform:translateY(-7px);
+  border-color:rgba(34,211,238,.55);
+  box-shadow:0 20px 45px -20px rgba(34,211,238,.7);
+}
+.contact-card:hover::before{opacity:1}
+.contact-icon{
+  position:relative;z-index:2;
+  width:48px;height:48px;border-radius:14px;
+  display:grid;place-items:center;flex-shrink:0;
+  background:linear-gradient(135deg,#2563eb,#22d3ee);
+  font-size:1.15rem;color:#fff;
+  box-shadow:0 8px 20px -6px rgba(37,99,235,.7);
+  transition:transform .4s cubic-bezier(.2,.8,.2,1);
+}
+.contact-card:hover .contact-icon{transform:scale(1.1) rotate(-8deg)}
+.contact-info{position:relative;z-index:2;min-width:0}
+.contact-info small{
+  display:block;font-size:.72rem;letter-spacing:1.2px;
+  text-transform:uppercase;color:#93c5fd;margin-bottom:3px;
+}
+.contact-info span{
+  font-size:.95rem;font-weight:500;color:#fff;
+  word-break:break-word;
+}
+
+/* ---------- FOOTER ---------- */
+.footer{
+  text-align:center;
+  margin-top:90px;padding:34px 20px;
+  border-top:1px solid rgba(96,165,250,.15);
+  font-size:.82rem;color:#93c5fd;font-weight:300;
+}
+.footer b{
+  background:linear-gradient(90deg,#60a5fa,#22d3ee);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  font-weight:600;
+}
+
+/* ---------- GALLERY MODAL ---------- */
+.modal{
+  position:fixed;inset:0;z-index:10000;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+  background:rgba(3,5,10,.94);
+  backdrop-filter:blur(20px);
+  opacity:0;visibility:hidden;
+  transition:opacity .45s,visibility .45s;
+}
+.modal.open{opacity:1;visibility:visible}
+
+.modal-stage{
+  position:relative;
+  width:min(960px,92vw);
+  transform:scale(.92) translateY(30px);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.modal.open .modal-stage{transform:scale(1) translateY(0)}
+
+.modal-frame{
+  border-radius:26px;overflow:hidden;
+  border:2px solid rgba(34,211,238,.6);
+  box-shadow:0 0 80px rgba(37,99,235,.7),0 40px 100px -30px #000;
+  background:#05070d;
+  position:relative;
+}
+.modal-frame img{
+  width:100%;display:block;
+  aspect-ratio:16/10;
+  object-fit:cover;
+  transition:opacity .35s;
+}
+.modal-caption{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:40px 24px 18px;
+  background:linear-gradient(180deg,transparent,rgba(5,7,13,.92));
+  font-size:.9rem;font-weight:500;color:#e0f2fe;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.modal-caption .idx{
+  font-family:'Syne',sans-serif;
+  font-size:.78rem;letter-spacing:2px;color:var(--cyan);
+  padding:5px 12px;border-radius:100px;
+  background:rgba(34,211,238,.12);
+  border:1px solid rgba(34,211,238,.35);
+}
+
+.modal-close{
+  position:absolute;top:-18px;right:-18px;
+  width:48px;height:48px;border-radius:50%;
+  background:linear-gradient(135deg,#2563eb,#22d3ee);
+  border:none;color:#fff;font-size:1.2rem;
+  display:grid;place-items:center;
+  box-shadow:0 10px 30px -8px rgba(37,99,235,.9);
+  transition:transform .35s,box-shadow .35s;
+  cursor:none;z-index:10;
+}
+.modal-close:hover{
+  transform:rotate(90deg) scale(1.1);
+  box-shadow:0 14px 40px -6px rgba(34,211,238,.9);
+}
+
+.modal-nav{
+  display:flex;align-items:center;justify-content:center;
+  gap:16px;margin-top:24px;
+}
+.nav-btn{
+  width:56px;height:56px;border-radius:50%;
+  background:rgba(18,34,77,.8);
+  border:1.5px solid rgba(96,165,250,.45);
+  color:#fff;font-size:1.1rem;
+  display:grid;place-items:center;
+  transition:.35s cubic-bezier(.2,.8,.2,1);
+  cursor:none;
+  backdrop-filter:blur(10px);
+}
+.nav-btn:hover{
+  background:linear-gradient(135deg,#2563eb,#22d3ee);
+  border-color:transparent;
+  transform:scale(1.12);
+  box-shadow:0 12px 34px -8px rgba(34,211,238,.8);
+}
+
+.dots{display:flex;gap:9px;align-items:center}
+.dot{
+  width:9px;height:9px;border-radius:50%;
+  background:rgba(96,165,250,.3);
+  transition:.35s;cursor:none;border:none;padding:0;
+}
+.dot.active{
+  width:28px;border-radius:100px;
+  background:linear-gradient(90deg,#2563eb,#22d3ee);
+  box-shadow:0 0 14px rgba(34,211,238,.8);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:48px;text-align:center}
+  .photo-stage{margin:0 auto}
+  .hero-copy{display:flex;flex-direction:column;align-items:center}
+  .hero-p{margin-left:auto;margin-right:auto}
+  .hero-h2{border-left:none;padding-left:0;border-top:2px solid var(--cyan);padding-top:14px}
+  .cta-row{justify-content:center}
+  .scroll-cue{display:none}
+}
+
+@media (max-width:640px){
+  .wrap{padding:0 16px 70px}
+  .hero{min-height:auto;padding:40px 0 20px}
+  .photo-frame{width:200px;height:300px}
+  .section{margin-top:70px;padding:36px 20px;border-radius:26px}
+  .section-head{gap:12px;margin-bottom:22px}
+  .timeline{padding-left:26px}
+  .tl-item{padding:20px}
+  .tl-item::before{left:-26px;top:26px;width:13px;height:13px}
+  .tools-grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}
+  .tool{padding:18px 6px}
+  .tool i{font-size:1.55rem}
+  .tool span{font-size:.68rem}
+  .ach-list li{padding:14px 16px 14px 46px;font-size:.9rem}
+  .ach-list li::before{left:14px;width:23px;height:23px}
+  .modal-close{top:-14px;right:-8px;width:42px;height:42px}
+  .nav-btn{width:48px;height:48px}
+  .btn{padding:13px 24px;font-size:.9rem}
+  .gallery-btn{padding:15px 30px;font-size:.92rem}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .section{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="bg-canvas">
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+  <div class="grid-overlay"></div>
+</div>
+
+<!-- Custom Cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<main class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="home">
+    <div class="hero-grid">
+
+      <!-- Photo Stage -->
+      <div class="photo-stage">
+        <div class="photo-frame">
+          <div class="photo-inner">
+            <!-- PROFILE IMAGE: 408x612 PNG, original aspect ratio preserved -->
+            <img src="file/deva photo.jpeg"
+                 alt="Deva Sangeetha — Performance Marketing Specialist" width="408" height="612">
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Copy -->
+      <div class="hero-copy">
+
+        <!-- Name as H3 -->
+        <h3 class="hero-name-h3">Deva Sangeetha</h3>
+
+        <!-- H1 -->
+        <h1 class="hero-h1">Performance Marketing Specialist</h1>
+
+        <!-- H2 -->
+        <h2 class="hero-h2">Building High-Performing Campaigns That Drive Leads, Sales &amp; ROI</h2>
+
+        <!-- Paragraphs p1 and p2 directly under H2 -->
+        <p class="hero-p">
+          I’m a Performance Marketing Specialist passionate about turning digital advertising into measurable business growth. With expertise in Google Ads, Meta Ads, lead generation, audience targeting, and campaign optimization, I focus on creating data-driven campaigns that attract potential customers, increase conversions, and maximize advertising returns.
+        </p>
+        <p class="hero-p">
+          My journey in performance marketing is driven by the challenge of turning audience insights into successful advertising strategies. I enjoy analysing campaign data, understanding customer behaviour, experimenting with ad creatives, and identifying opportunities to improve results. The ability to connect the right message with the right audience and translate advertising investments into measurable business outcomes motivates me to continuously grow in this field.
+        </p>
+
+        <div class="cta-row">
+          <a href="#achievements" class="btn btn-primary">
+            <i class="fas fa-rocket"></i><span>View Achievements</span>
+          </a>
+          <a href="file/Deva Resume.pdf" class="btn btn-ghost" id="resumeBtn" download="Deva_Sangeetha_Resume.pdf">
+            <i class="fas fa-file-arrow-down"></i><span>Download Resume</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section class="section" id="skills">
+    <div class="section-head">
+      <h2>Skills</h2>
+    </div>
+    <p class="section-sub">A versatile combination of strategic, analytical, and creative capabilities developed through practical experience and continuous learning.</p>
+
+    <div class="skill-block">
+      <h3><i class="fas fa-bullhorn"></i> Paid Advertising</h3>
+      <div class="pills">
+        <span class="pill">Campaign Setup &amp; Management</span>
+        <span class="pill">Audience Targeting</span>
+        <span class="pill">Remarketing</span>
+        <span class="pill">Lead Generation</span>
+        <span class="pill">A/B Testing</span>
+        <span class="pill">Conversion Tracking</span>
+        <span class="pill">Budget Optimization</span>
+        <span class="pill">CPL, CPC, CTR &amp; ROAS Analysis</span>
+      </div>
+    </div>
+
+    <div class="skill-block">
+      <h3><i class="fas fa-magnifying-glass-chart"></i> SEO, AEO &amp; GEO</h3>
+      <div class="pills">
+        <span class="pill">Keyword Research &amp; Search Intent Analysis</span>
+        <span class="pill">On-Page SEO</span>
+        <span class="pill">Technical SEO</span>
+        <span class="pill">Local SEO</span>
+        <span class="pill">Off-Page SEO (Link Building, Outreach, Guest Posting)</span>
+        <span class="pill">SEO Audits</span>
+        <span class="pill">Answer Engine Optimization (AEO)</span>
+        <span class="pill">Generative Engine Optimization (GEO)</span>
+      </div>
+    </div>
+
+    <div class="skill-block">
+      <h3><i class="fas fa-pen-nib"></i> Content Writing</h3>
+      <div class="pills">
+        <span class="pill">SEO Blog &amp; Website Content Writing</span>
+        <span class="pill">Content Strategy</span>
+        <span class="pill">Product Descriptions</span>
+        <span class="pill">Email &amp; Ad Copywriting</span>
+        <span class="pill">Social Media Content</span>
+        <span class="pill">Content Refresh &amp; Optimization</span>
+        <span class="pill">Editing &amp; Proofreading</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section class="section" id="experience">
+    <div class="section-head">
+      <h2>Experience</h2>
+    </div>
+    <p class="section-sub">A results-driven professional journey defined by diverse responsibilities, measurable contributions, and continuous career growth.</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-top">
+          <h3>Aatmia Digital Marketing &amp; Security Pvt. Ltd.</h3>
+          <span class="tl-date">Jan 2026 – Present</span>
+        </div>
+        <div class="tl-role">SEO Analyst · Chennai</div>
+        <ul>
+          <li>Planned and managed Google Ads and Meta Ads campaigns with audience targeting and budget optimization, improving CTR, CPC and ROAS for lead generation.</li>
+          <li>Executed on-page, off-page, technical and local SEO for clients across India, US, UK, Europe and Australia, driving organic traffic growth in multilingual markets.</li>
+          <li>Optimized 15+ blogs for Google AI Overviews using AEO and GEO content structuring, search intent mapping and schema markup, while building authority through backlinks, guest posting and press releases.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-top">
+          <h3>G2G Technologies</h3>
+          <span class="tl-date">Oct 2024 – Dec 2025</span>
+        </div>
+        <div class="tl-role">Digital Marketing Analyst · Tirunelveli</div>
+        <ul>
+          <li>Managed end-to-end SEO across 10+ niches, from website audits, competitor analysis and keyword strategy to performance reporting with Google Search Console and Semrush.</li>
+          <li>Supported paid advertising campaigns by setting up conversion tracking with GA4 and Google Tag Manager, and analyzing campaign performance to optimize ad spend.</li>
+          <li>Built and optimized WordPress websites with search-friendly site structure and internal linking, generating quality leads and organic traffic growth.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ACHIEVEMENTS ================= -->
+  <section class="section" id="achievements">
+    <div class="section-head">
+      <h2>Achievements</h2>
+    </div>
+    <p class="section-sub">Proven success in improving search rankings, expanding organic visibility, and securing prominent placement across traditional and AI-driven search results.</p>
+
+    <ul class="ach-list">
+      <li>Education Lead Generation (Meta Ads): Generated 415 leads at ₹156 CPL with an ad spend of approximately ₹60,000 through audience targeting and campaign optimization.</li>
+      <li>Healthcare Lead Generation (Meta Ads): Generated 663 leads at ₹66 CPL with ₹44,000 ad spend through strategic audience targeting and optimization.</li>
+      <li>Construction Lead Generation (Google Ads): Managed Search and Performance Max campaigns to drive qualified leads through keyword targeting and conversion optimization.</li>
+      <li>Travel Lead Generation (Meta Ads): Executed targeted campaigns to generate travel inquiries through audience segmentation and creative optimization.</li>
+      <li>E-commerce Sales (Google Ads &amp; Meta Ads): Managed sales campaigns across both platforms using remarketing, audience targeting, and conversion optimization to drive online sales.</li>
+      <li>Secured Google Position 1 rankings for high-intent keywords across US, European, Australian, and regional markets, strengthening organic search visibility.</li>
+      <li>Published 50+ SEO blogs, with 15+ featured in Google AI Overviews, leveraging search intent, AEO, and content optimization strategies.</li>
+    </ul>
+
+    <div class="gallery-cta">
+      <button class="gallery-btn" id="openGallery">
+        <i class="fas fa-images"></i> View Achievement Gallery
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= INDUSTRY ================= -->
+  <section class="section" id="industry">
+    <div class="section-head">
+      <h2>Industry Experience</h2>
+    </div>
+    <p class="section-sub">Proven experience delivering results across diverse industries and business sectors.</p>
+    <div class="industry-pills">
+      <span class="ind-pill">SaaS</span>
+      <span class="ind-pill">Technology</span>
+      <span class="ind-pill">Education</span>
+      <span class="ind-pill">Healthcare &amp; Clinics</span>
+      <span class="ind-pill">Finance</span>
+      <span class="ind-pill">Digital Marketing</span>
+      <span class="ind-pill">Interior Design</span>
+      <span class="ind-pill">Ayurveda &amp; Wellness</span>
+      <span class="ind-pill">Travel &amp; Tourism</span>
+      <span class="ind-pill">Fitness</span>
+      <span class="ind-pill">Construction</span>
+      <span class="ind-pill">Real Estate</span>
+      <span class="ind-pill">Cybersecurity</span>
+    </div>
+  </section>
+
+  <!-- ================= TOOLS ================= -->
+  <section class="section" id="tools">
+    <div class="section-head">
+      <h2>Tools</h2>
+    </div>
+    <p class="section-sub">Hands-on experience with industry-standard SEO, marketing, analytics, and creative tools.</p>
+
+    <div class="tools-grid">
+      <div class="tool"><i class="fab fa-google"></i><span>Google Search Console</span></div>
+      <div class="tool"><i class="fas fa-chart-simple"></i><span>Google Analytics 4</span></div>
+      <div class="tool"><i class="fas fa-code"></i><span>Google Tag Manager</span></div>
+      <div class="tool"><i class="fas fa-eye"></i><span>Microsoft Clarity</span></div>
+      <div class="tool"><i class="fas fa-chart-pie"></i><span>Semrush</span></div>
+      <div class="tool"><i class="fas fa-arrow-trend-up"></i><span>Google Trends</span></div>
+      <div class="tool"><i class="fab fa-google"></i><span>Google Ads</span></div>
+      <div class="tool"><i class="fab fa-facebook"></i><span>Meta Ads Manager</span></div>
+      <div class="tool"><i class="fab fa-wordpress"></i><span>WordPress</span></div>
+      <div class="tool"><i class="fas fa-palette"></i><span>Canva</span></div>
+      <div class="tool"><i class="fas fa-robot"></i><span>Claude</span></div>
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION ================= -->
+  <section class="section" id="education">
+    <div class="section-head">
+      <h2>Education</h2>
+    </div>
+    <p class="section-sub">An academic foundation that supports professional development.</p>
+
+    <div class="edu-grid">
+      <div class="edu-card">
+        <h3>MBA (Human Resources &amp; Marketing)</h3>
+        <div class="school">SCAD College of Engineering &amp; Technology, Tirunelveli</div>
+        <span class="meta-line">CGPA: 7.37 · 2023–2025</span>
+      </div>
+      <div class="edu-card">
+        <h3>B.Com (General)</h3>
+        <div class="school">Holy Cross Home Science College, Tuticorin</div>
+        <span class="meta-line">CGPA: 7.78 · 2020–2023</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="section" id="contact">
+    <div class="section-head">
+      <h2>Let’s Connect</h2>
+    </div>
+    <p class="section-sub">Let’s connect and explore how my expertise can contribute to your organisation’s growth.</p>
+
+    <div class="contact-grid">
+      <a href="tel:6383854232" class="contact-card">
+        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+        <div class="contact-info"><small>Phone</small><span>6383854232</span></div>
+      </a>
+      <a href="mailto:devasangeetha15@gmail.com" class="contact-card">
+        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+        <div class="contact-info"><small>Email</small><span>devasangeetha15@gmail.com</span></div>
+      </a>
+      <a href="https://linkedin.com/in/deva-sangeetha" target="_blank" rel="noopener" class="contact-card">
+        <div class="contact-icon"><i class="fab fa-linkedin-in"></i></div>
+        <div class="contact-info"><small>LinkedIn</small><span>linkedin.com/in/deva-sangeetha</span></div>
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    © <span id="year"></span> <b>Deva Sangeetha</b> · Performance Marketing Specialist
+  </footer>
+</main>
+
+<!-- ================= GALLERY MODAL ================= -->
+<div class="modal" id="galleryModal" aria-hidden="true">
+  <div class="modal-stage">
+    <button class="modal-close" id="closeModal" aria-label="Close gallery">
+      <i class="fas fa-xmark"></i>
+    </button>
+    <div class="modal-frame">
+      <img id="galleryImg" src="" alt="Achievement showcase">
+      <div class="modal-caption">
+        <span id="galleryTitle">Achievement</span>
+        <span class="idx" id="galleryIdx">1 / 4</span>
+      </div>
+    </div>
+    <div class="modal-nav">
+      <button class="nav-btn" id="prevBtn" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
+      <div class="dots" id="dots"></div>
+      <button class="nav-btn" id="nextBtn" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---------- CUSTOM CURSOR ---------- */
+  const dot  = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%,-50%)`;
+  });
+
+  function animateRing(){
+    ringX += (mouseX - ringX) * 0.16;
+    ringY += (mouseY - ringY) * 0.16;
+    ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%,-50%)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  const hoverEls = document.querySelectorAll('a, button, .pill, .tool, .tl-item, .edu-card, .contact-card, .ind-pill, .ach-list li');
+  hoverEls.forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+  });
+
+  /* ---------- SCROLL REVEAL ---------- */
+  const sections = document.querySelectorAll('.section');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('reveal');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  sections.forEach(s => io.observe(s));
+
+  /* ---------- RESUME DOWNLOAD ---------- */
+  const resumeBtn = document.getElementById('resumeBtn');
+  resumeBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    alert('Resume PDF will be attached. Please link your PDF file to this button.');
+  });
+
+  /* ---------- GALLERY MODAL ---------- */
+  const modal      = document.getElementById('galleryModal');
+  const openBtn    = document.getElementById('openGallery');
+  const closeBtn   = document.getElementById('closeModal');
+  const prevBtn    = document.getElementById('prevBtn');
+  const nextBtn    = document.getElementById('nextBtn');
+  const imgEl      = document.getElementById('galleryImg');
+  const titleEl    = document.getElementById('galleryTitle');
+  const idxEl      = document.getElementById('galleryIdx');
+  const dotsWrap   = document.getElementById('dots');
+
+  const slides = [
+    {
+      title: 'Education Lead Generation · Meta Ads',
+      src: 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1b3e"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient></defs><rect width="1280" height="800" fill="url(#g1)"/><circle cx="1100" cy="140" r="220" fill="#2563eb" opacity="0.25"/><circle cx="180" cy="700" r="260" fill="#22d3ee" opacity="0.18"/><text x="640" y="360" font-family="Syne,Arial" font-size="64" font-weight="800" fill="#ffffff" text-anchor="middle">415 Leads</text><text x="640" y="430" font-family="Arial" font-size="32" fill="#22d3ee" text-anchor="middle">₹156 CPL · Meta Ads</text><text x="640" y="520" font-family="Arial" font-size="26" fill="#93c5fd" text-anchor="middle">Education Lead Generation Campaign</text></svg>`)
+    },
+    {
+      title: 'Healthcare Lead Generation · Meta Ads',
+      src: 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0f1c"/><stop offset="1" stop-color="#12224d"/></linearGradient></defs><rect width="1280" height="800" fill="url(#g2)"/><circle cx="150" cy="150" r="240" fill="#22d3ee" opacity="0.2"/><circle cx="1120" cy="680" r="280" fill="#2563eb" opacity="0.22"/><text x="640" y="360" font-family="Syne,Arial" font-size="64" font-weight="800" fill="#ffffff" text-anchor="middle">663 Leads</text><text x="640" y="430" font-family="Arial" font-size="32" fill="#22d3ee" text-anchor="middle">₹66 CPL · Meta Ads</text><text x="640" y="520" font-family="Arial" font-size="26" fill="#93c5fd" text-anchor="middle">Healthcare Lead Generation Campaign</text></svg>`)
+    },
+    {
+      title: 'Construction Lead Generation · Google Ads',
+      src: 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1b3e"/><stop offset="1" stop-color="#0a0f1c"/></linearGradient></defs><rect width="1280" height="800" fill="url(#g3)"/><circle cx="1000" cy="200" r="260" fill="#7c3aed" opacity="0.18"/><circle cx="260" cy="620" r="220" fill="#22d3ee" opacity="0.2"/><text x="640" y="360" font-family="Syne,Arial" font-size="58" font-weight="800" fill="#ffffff" text-anchor="middle">Qualified Leads</text><text x="640" y="430" font-family="Arial" font-size="32" fill="#22d3ee" text-anchor="middle">Search &amp; Performance Max</text><text x="640" y="520" font-family="Arial" font-size="26" fill="#93c5fd" text-anchor="middle">Construction Lead Generation · Google Ads</text></svg>`)
+    },
+    {
+      title: 'E-commerce Sales · Google & Meta Ads',
+      src: 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12224d"/><stop offset="1" stop-color="#0a0f1c"/></linearGradient></defs><rect width="1280" height="800" fill="url(#g4)"/><circle cx="200" cy="200" r="230" fill="#2563eb" opacity="0.25"/><circle cx="1080" cy="640" r="250" fill="#22d3ee" opacity="0.2"/><text x="640" y="360" font-family="Syne,Arial" font-size="60" font-weight="800" fill="#ffffff" text-anchor="middle">Online Sales</text><text x="640" y="430" font-family="Arial" font-size="32" fill="#22d3ee" text-anchor="middle">Remarketing &amp; Conversion</text><text x="640" y="520" font-family="Arial" font-size="26" fill="#93c5fd" text-anchor="middle">E-commerce Sales · Google Ads &amp; Meta Ads</text></svg>`)
+    }
+  ];
+
+  let current = 0;
+
+  slides.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+    d.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(d);
+  });
+  const dotEls = dotsWrap.querySelectorAll('.dot');
+
+  function render(){
+    const slide = slides[current];
+    imgEl.style.opacity = '0';
+    setTimeout(() => {
+      imgEl.src = slide.src;
+      imgEl.alt = slide.title;
+      imgEl.style.opacity = '1';
+    }, 180);
+    titleEl.textContent = slide.title;
+    idxEl.textContent = (current + 1) + ' / ' + slides.length;
+    dotEls.forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  function goTo(i){
+    current = (i + slides.length) % slides.length;
+    render();
+  }
+
+  function openModal(){
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    render();
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  openBtn.addEventListener('click', openModal);
+  closeBtn.addEventListener('click', closeModal);
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
+
+  modal.addEventListener('click', (e) => {
+    if(e.target === modal) closeModal();
+  });
+
+  let touchStartX = 0;
+  modal.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+  modal.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].screenX - touchStartX;
+    if(Math.abs(dx) > 50){
+      goTo(current + (dx < 0 ? 1 : -1));
+    }
+  }, { passive: true });
+
+  document.addEventListener('keydown', (e) => {
+    if(!modal.classList.contains('open')) return;
+    if(e.key === 'Escape') closeModal();
+    if(e.key === 'ArrowLeft') goTo(current - 1);
+    if(e.key === 'ArrowRight') goTo(current + 1);
+  });
+
+  document.addEventListener('gesturestart', e => e.preventDefault());
+  document.addEventListener('touchmove', e => {
+    if(e.touches.length > 1) e.preventDefault();
+  }, { passive: false });
+
+})();
+</script>
+</body>
+</html>
