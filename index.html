@@ -24,6 +24,8 @@ html{
   scroll-behavior:smooth;
   -webkit-text-size-adjust:100%;
   text-size-adjust:100%;
+  max-width:100%;
+  overflow-x:hidden;
 }
 
 body{
@@ -32,9 +34,13 @@ body{
   font-family:'Outfit',system-ui,sans-serif;
   line-height:1.6;
   overflow-x:hidden;
+  max-width:100%;
+  width:100%;
   cursor:none;
   -webkit-font-smoothing:antialiased;
 }
+
+img, svg, video{max-width:100%;height:auto;display:block}
 
 /* ---------- ANIMATED BACKGROUND ---------- */
 .bg-canvas{
@@ -88,7 +94,9 @@ body{
 /* ---------- LAYOUT ---------- */
 .wrap{
   position:relative;z-index:5;
-  max-width:1240px;margin:0 auto;
+  width:100%;
+  max-width:1240px;
+  margin:0 auto;
   padding:0 24px 100px;
 }
 
@@ -98,18 +106,24 @@ body{
   display:flex;align-items:center;
   padding:60px 0 40px;
   position:relative;
+  width:100%;
+  max-width:100%;
 }
 .hero-grid{
   display:grid;
   grid-template-columns:1fr 1.15fr;
-  gap:60px;align-items:center;width:100%;
+  gap:60px;align-items:center;
+  width:100%;
+  max-width:100%;
 }
+.hero-grid > *{min-width:0;max-width:100%}
 
 /* ---- PROFILE IMAGE FRAME ---- */
 .photo-stage{
   position:relative;
   display:flex;justify-content:center;align-items:center;
   animation:stageIn 1s cubic-bezier(.2,.8,.2,1) both;
+  min-width:0;max-width:100%;
 }
 @keyframes stageIn{
   from{opacity:0;transform:translateY(40px) scale(.92)}
@@ -129,6 +143,7 @@ body{
 .photo-frame{
   position:relative;
   width:250px;height:375px;
+  max-width:100%;
   padding:5px;border-radius:30px;
   background:linear-gradient(135deg,#2563eb,#22d3ee,#7c3aed,#2563eb);
   background-size:300% 300%;
@@ -166,6 +181,10 @@ body{
 /* ---- HERO TEXT ---- */
 .hero-copy{
   animation:copyIn 1s .15s cubic-bezier(.2,.8,.2,1) both;
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:break-word;
+  word-wrap:break-word;
 }
 @keyframes copyIn{
   from{opacity:0;transform:translateY(40px)}
@@ -179,6 +198,7 @@ body{
   letter-spacing:.4px;
   color:#93c5fd;
   margin-bottom:10px;
+  overflow-wrap:break-word;
 }
 
 .hero-h1{
@@ -193,6 +213,7 @@ body{
   -webkit-background-clip:text;background-clip:text;
   color:transparent;
   animation:shine 5s linear infinite;
+  overflow-wrap:break-word;
 }
 @keyframes shine{to{background-position:200% center}}
 
@@ -205,6 +226,7 @@ body{
   margin-bottom:20px;
   padding-left:16px;
   border-left:3px solid var(--cyan);
+  overflow-wrap:break-word;
 }
 
 .hero-p{
@@ -212,11 +234,17 @@ body{
   color:#e2e8f0;
   font-weight:300;
   max-width:620px;
+  width:100%;
   margin-bottom:16px;
+  overflow-wrap:break-word;
+  word-wrap:break-word;
 }
 .hero-p:last-of-type{margin-bottom:28px}
 
-.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:8px}
+.cta-row{
+  display:flex;flex-wrap:wrap;gap:14px;margin-bottom:8px;
+  width:100%;max-width:100%;
+}
 
 .btn{
   position:relative;
@@ -227,6 +255,7 @@ body{
   overflow:hidden;
   transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;
   cursor:none;
+  max-width:100%;
 }
 .btn i{font-size:1rem;position:relative;z-index:2}
 .btn span{position:relative;z-index:2}
@@ -288,6 +317,8 @@ body{
   overflow:hidden;
   opacity:0;transform:translateY(60px);
   transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);
+  width:100%;
+  max-width:100%;
 }
 .section.reveal{opacity:1;transform:translateY(0)}
 
@@ -314,10 +345,12 @@ body{
   background:linear-gradient(100deg,#fff 30%,#93c5fd 70%,#22d3ee);
   -webkit-background-clip:text;background-clip:text;color:transparent;
   line-height:1.15;
+  overflow-wrap:break-word;
 }
 .section-sub{
   font-size:1rem;color:#dbeafe;font-weight:300;
   max-width:720px;margin-bottom:34px;
+  overflow-wrap:break-word;
 }
 
 /* ---------- SKILLS ---------- */
@@ -328,6 +361,7 @@ body{
   font-size:1.08rem;font-weight:700;
   display:flex;align-items:center;gap:10px;
   margin-bottom:16px;color:#e0f2fe;
+  overflow-wrap:break-word;
 }
 .skill-block h3 i{
   color:var(--cyan);font-size:.95rem;
@@ -335,6 +369,7 @@ body{
   display:grid;place-items:center;
   background:rgba(34,211,238,.1);
   border:1px solid rgba(34,211,238,.3);
+  flex-shrink:0;
 }
 .pills{display:flex;flex-wrap:wrap;gap:10px}
 .pill{
@@ -345,6 +380,8 @@ body{
   color:#eff6ff;
   transition:.3s cubic-bezier(.2,.8,.2,1);
   position:relative;overflow:hidden;
+  max-width:100%;
+  overflow-wrap:break-word;
 }
 .pill::before{
   content:'';position:absolute;inset:0;
@@ -372,6 +409,7 @@ body{
   background:linear-gradient(150deg,rgba(18,34,77,.55),rgba(10,15,28,.35));
   border:1px solid rgba(96,165,250,.18);
   transition:.4s cubic-bezier(.2,.8,.2,1);
+  overflow-wrap:break-word;
 }
 .tl-item:last-child{margin-bottom:0}
 .tl-item::before{
@@ -399,6 +437,7 @@ body{
 .tl-item h3{
   font-family:'Syne',sans-serif;
   font-size:1.15rem;font-weight:700;color:#fff;
+  overflow-wrap:break-word;
 }
 .tl-date{
   font-size:.75rem;font-weight:600;letter-spacing:1px;
@@ -417,6 +456,7 @@ body{
   position:relative;padding-left:24px;
   margin-bottom:9px;font-size:.94rem;
   color:#e2e8f0;font-weight:300;
+  overflow-wrap:break-word;
 }
 .tl-item ul li::before{
   content:'▸';position:absolute;left:0;
@@ -434,6 +474,7 @@ body{
   border:1px solid rgba(96,165,250,.14);
   font-size:.95rem;font-weight:300;color:#eff6ff;
   transition:.35s cubic-bezier(.2,.8,.2,1);
+  overflow-wrap:break-word;
 }
 .ach-list li::before{
   content:'\f00c';
@@ -467,6 +508,7 @@ body{
   transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background-position .6s;
   overflow:hidden;
   cursor:none;
+  max-width:100%;
 }
 .gallery-btn:hover{
   transform:translateY(-5px) scale(1.04);
@@ -485,6 +527,7 @@ body{
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
   gap:16px;
+  width:100%;
 }
 .tool{
   position:relative;
@@ -497,6 +540,7 @@ body{
   text-align:center;
   transition:.4s cubic-bezier(.2,.8,.2,1);
   overflow:hidden;
+  min-width:0;
 }
 .tool::after{
   content:'';position:absolute;inset:0;
@@ -520,6 +564,7 @@ body{
 .tool span{
   font-size:.74rem;font-weight:500;color:#dbeafe;
   line-height:1.3;position:relative;z-index:2;
+  overflow-wrap:break-word;
 }
 
 /* ---------- INDUSTRY ---------- */
@@ -531,6 +576,7 @@ body{
   border:1px solid rgba(96,165,250,.25);
   color:#e0f2fe;
   transition:.35s cubic-bezier(.2,.8,.2,1);
+  max-width:100%;
 }
 .ind-pill:hover{
   transform:translateY(-4px);
@@ -543,6 +589,7 @@ body{
 .edu-grid{
   display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
   gap:20px;
+  width:100%;
 }
 .edu-card{
   padding:26px;border-radius:22px;
@@ -550,6 +597,8 @@ body{
   border:1px solid rgba(96,165,250,.18);
   transition:.4s cubic-bezier(.2,.8,.2,1);
   position:relative;overflow:hidden;
+  min-width:0;
+  overflow-wrap:break-word;
 }
 .edu-card::before{
   content:'';position:absolute;top:0;left:0;width:4px;height:100%;
@@ -579,6 +628,7 @@ body{
 .contact-grid{
   display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
   gap:16px;margin-top:8px;
+  width:100%;
 }
 .contact-card{
   display:flex;align-items:center;gap:16px;
@@ -588,6 +638,8 @@ body{
   text-decoration:none;color:#fff;
   transition:.4s cubic-bezier(.2,.8,.2,1);
   position:relative;overflow:hidden;
+  min-width:0;
+  overflow-wrap:break-word;
 }
 .contact-card::before{
   content:'';position:absolute;inset:0;
@@ -633,7 +685,7 @@ body{
   font-weight:600;
 }
 
-/* ---------- GALLERY MODAL (FIXED FIT) ---------- */
+/* ---------- GALLERY MODAL ---------- */
 .modal{
   position:fixed;inset:0;z-index:10000;
   display:flex;align-items:center;justify-content:center;
@@ -648,6 +700,7 @@ body{
 .modal-stage{
   position:relative;
   width:min(960px,92vw);
+  max-width:100%;
   transform:scale(.92) translateY(30px);
   transition:transform .5s cubic-bezier(.2,.8,.2,1);
 }
@@ -660,11 +713,11 @@ body{
   background:#05070d;
   position:relative;
   display:flex;align-items:center;justify-content:center;
-  min-height:260px;
+  min-height:220px;
   max-height:78vh;
   padding:12px;
+  width:100%;
 }
-/* FIXED: contain keeps full image visible, no crop/stretch */
 .modal-frame img{
   width:100%;
   height:auto;
@@ -682,6 +735,7 @@ body{
   font-size:.9rem;font-weight:500;color:#e0f2fe;
   display:flex;justify-content:space-between;align-items:center;
   gap:12px;
+  overflow-wrap:break-word;
 }
 .modal-caption .idx{
   font-family:'Syne',sans-serif;
@@ -720,6 +774,7 @@ body{
   transition:.35s cubic-bezier(.2,.8,.2,1);
   cursor:none;
   backdrop-filter:blur(10px);
+  flex-shrink:0;
 }
 .nav-btn:hover{
   background:linear-gradient(135deg,#2563eb,#22d3ee);
@@ -744,9 +799,16 @@ body{
 @media (max-width:980px){
   .hero-grid{grid-template-columns:1fr;gap:48px;text-align:center}
   .photo-stage{margin:0 auto}
-  .hero-copy{display:flex;flex-direction:column;align-items:center}
-  .hero-p{margin-left:auto;margin-right:auto}
-  .hero-h2{border-left:none;padding-left:0;border-top:2px solid var(--cyan);padding-top:14px}
+  .hero-copy{
+    display:flex;flex-direction:column;align-items:center;
+    width:100%;max-width:100%;
+  }
+  .hero-p{margin-left:auto;margin-right:auto;width:100%}
+  .hero-h2{
+    border-left:none;padding-left:0;
+    border-top:2px solid var(--cyan);padding-top:14px;
+    width:100%;
+  }
   .cta-row{justify-content:center}
   .scroll-cue{display:none}
 }
@@ -772,6 +834,12 @@ body{
   .gallery-btn{padding:15px 30px;font-size:.92rem}
   .modal-frame{padding:8px;border-radius:18px}
   .modal-caption{font-size:.78rem;padding:28px 14px 12px}
+
+  /* Mobile text safety */
+  .hero-h1{font-size:clamp(1.8rem,8vw,2.6rem);line-height:1.12}
+  .hero-h2{font-size:clamp(.95rem,4.2vw,1.15rem)}
+  .hero-p{font-size:.94rem;line-height:1.55;padding:0 2px}
+  .hero-copy{padding:0;width:100%}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -804,7 +872,6 @@ body{
       <div class="photo-stage">
         <div class="photo-frame">
           <div class="photo-inner">
-            <!-- PROFILE IMAGE: 408x612 PNG, original aspect ratio preserved -->
             <img src="file/deva photo.jpeg"
                  alt="Deva Sangeetha — Performance Marketing Specialist" width="408" height="612">
           </div>
@@ -838,9 +905,7 @@ body{
 
   <!-- ================= SKILLS ================= -->
   <section class="section" id="skills">
-    <div class="section-head">
-      <h2>Skills</h2>
-    </div>
+    <div class="section-head"><h2>Skills</h2></div>
     <p class="section-sub">A versatile combination of strategic, analytical, and creative capabilities developed through practical experience and continuous learning.</p>
 
     <div class="skill-block">
@@ -887,9 +952,7 @@ body{
 
   <!-- ================= EXPERIENCE ================= -->
   <section class="section" id="experience">
-    <div class="section-head">
-      <h2>Experience</h2>
-    </div>
+    <div class="section-head"><h2>Experience</h2></div>
     <p class="section-sub">A results-driven professional journey defined by diverse responsibilities, measurable contributions, and continuous career growth.</p>
 
     <div class="timeline">
@@ -923,9 +986,7 @@ body{
 
   <!-- ================= ACHIEVEMENTS ================= -->
   <section class="section" id="achievements">
-    <div class="section-head">
-      <h2>Achievements</h2>
-    </div>
+    <div class="section-head"><h2>Achievements</h2></div>
     <p class="section-sub">Proven success in improving search rankings, expanding organic visibility, and securing prominent placement across traditional and AI-driven search results.</p>
 
     <ul class="ach-list">
@@ -947,9 +1008,7 @@ body{
 
   <!-- ================= INDUSTRY ================= -->
   <section class="section" id="industry">
-    <div class="section-head">
-      <h2>Industry Experience</h2>
-    </div>
+    <div class="section-head"><h2>Industry Experience</h2></div>
     <p class="section-sub">Proven experience delivering results across diverse industries and business sectors.</p>
     <div class="industry-pills">
       <span class="ind-pill">SaaS</span>
@@ -970,9 +1029,7 @@ body{
 
   <!-- ================= TOOLS ================= -->
   <section class="section" id="tools">
-    <div class="section-head">
-      <h2>Tools</h2>
-    </div>
+    <div class="section-head"><h2>Tools</h2></div>
     <p class="section-sub">Hands-on experience with industry-standard SEO, marketing, analytics, and creative tools.</p>
 
     <div class="tools-grid">
@@ -992,9 +1049,7 @@ body{
 
   <!-- ================= EDUCATION ================= -->
   <section class="section" id="education">
-    <div class="section-head">
-      <h2>Education</h2>
-    </div>
+    <div class="section-head"><h2>Education</h2></div>
     <p class="section-sub">An academic foundation that supports professional development.</p>
 
     <div class="edu-grid">
@@ -1013,9 +1068,7 @@ body{
 
   <!-- ================= CONTACT ================= -->
   <section class="section" id="contact">
-    <div class="section-head">
-      <h2>Let’s Connect</h2>
-    </div>
+    <div class="section-head"><h2>Let’s Connect</h2></div>
     <p class="section-sub">Let’s connect and explore how my expertise can contribute to your organisation’s growth.</p>
 
     <div class="contact-grid">
@@ -1103,14 +1156,7 @@ body{
   }, { threshold: 0.12 });
   sections.forEach(s => io.observe(s));
 
-  /* ---------- RESUME DOWNLOAD (real link, no alert) ---------- */
-  const resumeBtn = document.getElementById('resumeBtn');
-  resumeBtn.addEventListener('click', (e) => {
-    // Real file is linked via href="file/Deva Resume.pdf"
-    // Let the browser handle it naturally
-  });
-
-  /* ---------- GALLERY MODAL (FIXED 5 IMAGES + FITS PERFECTLY) ---------- */
+  /* ---------- GALLERY MODAL ---------- */
   const modal      = document.getElementById('galleryModal');
   const openBtn    = document.getElementById('openGallery');
   const closeBtn   = document.getElementById('closeModal');
@@ -1122,26 +1168,11 @@ body{
   const dotsWrap   = document.getElementById('dots');
 
   const slides = [
-    {
-      title: 'E-commerce Sales · Google Ads',
-      src: 'file/image 1.jpeg'
-    },
-    {
-      title: 'Healthcare Lead Generation · Meta Ads',
-      src: 'file/image 2.jpeg'
-    },
-    {
-      title: 'Education Lead Generation · Meta Ads',
-      src: 'file/image 3.jpeg'
-    },
-    {
-      title: 'No 1 Position on Google', 
-      src: 'file/image 4.png'
-    },
-    {
-      title: 'AI Overview',
-      src: 'file/image 5.png'
-    }
+    { title: 'Education Lead Generation · Meta Ads', src: 'file/image 1.jpeg' },
+    { title: 'Healthcare Lead Generation · Meta Ads', src: 'file/image 2.jpeg' },
+    { title: 'Construction Lead Generation · Google Ads', src: 'file/image 3.jpeg' },
+    { title: 'Travel Lead Generation · Meta Ads', src: 'file/image 4.png' },
+    { title: 'E-commerce Sales · Google Ads & Meta Ads', src: 'file/image 5.png' }
   ];
 
   let current = 0;
